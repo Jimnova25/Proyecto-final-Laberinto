@@ -1,6 +1,6 @@
 package laberinto;
 
-/** Posición transitable del laberinto (vértice del grafo). */
+
 public class Vertice {
     private final int id;
     private final int fila;

@@ -1,10 +1,6 @@
 package laberinto;
 
-/**
- * Cuadrícula de caracteres leída del archivo, junto con la entrada y la salida.
- * Cada carácter del archivo es una posición: '+', '-' y '|' son paredes; el
- * espacio, '#', 'E' y 'S' son posiciones transitables.
- */
+
 public class Laberinto {
     private final char[][] celdas;
     private final int filas;
@@ -15,7 +11,7 @@ public class Laberinto {
     private final int columnaSalida;
 
     public Laberinto(char[][] celdas, int filaEntrada, int columnaEntrada,
-                     int filaSalida, int columnaSalida) {
+        int filaSalida, int columnaSalida) {
         this.celdas = celdas;
         this.filas = celdas.length;
         this.columnas = celdas[0].length;
@@ -36,12 +32,12 @@ public class Laberinto {
         return celdas[fila][columna];
     }
 
-    /** Indica si el carácter representa una posición transitable. '#' se trata como espacio. */
+    
     public static boolean esCaracterTransitable(char c) {
         return c == ' ' || c == '#' || c == 'E' || c == 'S';
     }
 
-    /** Verdadero si la posición está dentro del laberinto y es transitable. */
+    
     public boolean esTransitable(int fila, int columna) {
         return fila >= 0 && fila < filas && columna >= 0 && columna < columnas
                 && esCaracterTransitable(celdas[fila][columna]);
