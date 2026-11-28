@@ -1,9 +1,13 @@
 package laberinto;
 
+import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Deque;
 import java.util.Hashtable;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Queue;
 
 /**
  * Grafo no dirigido del laberinto. Cada posición transitable es un vértice y se
@@ -24,6 +28,12 @@ public class Grafo {
     private final Vertice entrada;
     private final Vertice salida;
     private int numeroArcos;
+
+    // Resultados de la última ejecución de cada algoritmo (null si aún no se ejecuta).
+    private Resultado resultadoDFS;
+    private Resultado resultadoBFS;
+    private Resultado resultadoDijkstra;
+    private Resultado ultimoResultado;
 
     public Grafo(Laberinto laberinto) {
         this.laberinto = laberinto;
@@ -80,14 +90,94 @@ public class Grafo {
         return Collections.unmodifiableList(adyacencia.get(vertice.getId()));
     }
 
-    /** Recorrido en profundidad. Devuelve los vértices en orden de procesamiento. */
-    public List<Vertice> DFS() {
-        throw new UnsupportedOperationException("Pendiente (Issue 6)");
+    public Resultado getResultadoDFS() { return resultadoDFS; }
+    public Resultado getResultadoBFS() { return resultadoBFS; }
+    public Resultado getResultadoDijkstra() { return resultadoDijkstra; }
+    /** Resultado del algoritmo que se ejecutó más recientemente. */
+    public Resultado getUltimoResultado() { return ultimoResultado; }
+
+    /** Reinicia el estado de todos los vértices para no depender de ejecuciones anteriores. */
+    private void reiniciarEstado() {
+        for (Vertice v : vertices.valores()) {
+            v.reiniciar();
+        }
     }
 
-    /** Recorrido en anchura. Devuelve los vértices en orden de procesamiento. */
+    /**
+     * Reconstruye el camino con los predecesores (si la salida fue procesada)
+     * y guarda el resultado en un objeto Resultado.
+     */
+    private Resultado crearResultado(String nombre, List<Vertice> orden) {
+        boolean solucion = salida.isVisitado();
+        LinkedList<Vertice> camino = new LinkedList<>();
+        if (solucion) {
+            for (Vertice v = salida; v != null; v = v.getPredecesor()) {
+                camino.addFirst(v);
+            }
+        }
+        return new Resultado(nombre, orden, camino, solucion);
+    }
+
+    /**
+     * Recorrido en profundidad con pila. Visitar = entrar al vértice (sacarlo de la pila
+     * por primera vez). Los vecinos se apilan en orden inverso (izquierda, abajo, derecha,
+     * arriba) para que el primero en procesarse sea arriba, luego derecha, abajo e izquierda.
+     * Equivale al DFS recursivo. El camino obtenido no necesariamente es mínimo.
+     */
+    public List<Vertice> DFS() {
+        reiniciarEstado();
+        List<Vertice> orden = new ArrayList<>();
+        Deque<Vertice[]> pila = new ArrayDeque<>();   // pares {vértice, predecesor}
+        pila.push(new Vertice[] {entrada, null});
+        while (!pila.isEmpty()) {
+            Vertice[] par = pila.pop();
+            Vertice actual = par[0];
+            if (actual.isVisitado()) continue;
+            actual.setVisitado(true);
+            actual.setPredecesor(par[1]);
+            orden.add(actual);
+            if (actual == salida) break;
+            List<Arcos> ady = adyacencia.get(actual.getId());
+            for (int i = ady.size() - 1; i >= 0; i--) {
+                Vertice vecino = ady.get(i).otroExtremo(actual);
+                if (!vecino.isVisitado()) {
+                    pila.push(new Vertice[] {vecino, actual});
+                }
+            }
+        }
+        resultadoDFS = crearResultado("DFS", orden);
+        ultimoResultado = resultadoDFS;
+        return orden;
+    }
+
+    /**
+     * Recorrido en anchura con cola. Visitar = retirar el vértice de la cola. Cada vértice
+     * se marca como descubierto al encolarlo (y ahí se registra su predecesor), por lo que
+     * nunca se encola dos veces. Con costo 1 por movimiento, el camino obtenido es mínimo.
+     */
     public List<Vertice> BFS() {
-        throw new UnsupportedOperationException("Pendiente (Issue 6)");
+        reiniciarEstado();
+        List<Vertice> orden = new ArrayList<>();
+        Queue<Vertice> cola = new ArrayDeque<>();
+        entrada.setDescubierto(true);
+        cola.add(entrada);
+        while (!cola.isEmpty()) {
+            Vertice actual = cola.poll();
+            actual.setVisitado(true);
+            orden.add(actual);
+            if (actual == salida) break;
+            for (Arcos arco : adyacencia.get(actual.getId())) {
+                Vertice vecino = arco.otroExtremo(actual);
+                if (!vecino.isDescubierto()) {
+                    vecino.setDescubierto(true);
+                    vecino.setPredecesor(actual);
+                    cola.add(vecino);
+                }
+            }
+        }
+        resultadoBFS = crearResultado("BFS", orden);
+        ultimoResultado = resultadoBFS;
+        return orden;
     }
 
     /** Dijkstra. Devuelve los vértices en el orden en que se fijan definitivamente. */
