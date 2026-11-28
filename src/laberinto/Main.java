@@ -1,12 +1,13 @@
 package laberinto;
 
-import java.io.IOException;
-import java.nio.file.Paths;
-import java.util.List;
 import java.util.Scanner;
 
-/** Main PROVISIONAL de la fase 2: muestra los renglones leídos sin alterarlos. */
+/**
+ * Main PROVISIONAL de la fase 3: permite probar lo implementado hasta este issue.
+ * El menú completo llega en el Issue 10.
+ */
 public class Main {
+
     public static void main(String[] args) {
         Scanner t = new Scanner(System.in);
         while (true) {
@@ -15,11 +16,13 @@ public class Main {
             String ruta = t.nextLine().trim();
             if (ruta.isEmpty()) return;
             try {
-                List<String> r = LectorLaberinto.leerRenglones(Paths.get(ruta));
-                System.out.println("Renglones leídos: " + r.size());
-                for (String linea : r) System.out.println("[" + linea + "] longitud=" + linea.length());
-            } catch (IOException e) {
-                System.out.println("No se pudo leer el archivo: " + e.getMessage());
+                Laberinto lab = LectorLaberinto.cargar(ruta);
+                System.out.println("Laberinto válido: " + lab.getFilas() + " renglones x " + lab.getColumnas() + " columnas");
+                System.out.println("  Entrada: (" + lab.getFilaEntrada() + ", " + lab.getColumnaEntrada()
+                        + ")   Salida: (" + lab.getFilaSalida() + ", " + lab.getColumnaSalida() + ")");
+                // (sin grafo todavía)
+            } catch (ArchivoInvalidoException e) {
+                System.out.println("No se pudo cargar el laberinto: " + e.getMessage());
             }
         }
     }
