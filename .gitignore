@@ -1,0 +1,28 @@
+# Compilados de Java
+*.class
+out/
+bin/
+build/
+target/
+
+# Empaquetados
+*.jar
+*.war
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+nbproject/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Logs y temporales
+*.log
+*.tmp
+hs_err_pid*
