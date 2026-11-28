@@ -15,7 +15,7 @@ public class Laberinto {
     private final int columnaSalida;
 
     public Laberinto(char[][] celdas, int filaEntrada, int columnaEntrada,
-                     int filaSalida, int columnaSalida) {
+        int filaSalida, int columnaSalida) {
         this.celdas = celdas;
         this.filas = celdas.length;
         this.columnas = celdas[0].length;
