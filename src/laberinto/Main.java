@@ -3,7 +3,7 @@ package laberinto;
 import java.util.Scanner;
 
 /**
- * Main PROVISIONAL de la fase 6: permite probar lo implementado hasta este issue.
+ * Main PROVISIONAL de la fase 7: permite probar lo implementado hasta este issue.
  * El menú completo llega en el Issue 10.
  */
 public class Main {
@@ -28,6 +28,7 @@ public class Main {
                 System.out.println("  Vértices: " + g.getNumeroVertices() + "   Arcos: " + g.getNumeroArcos());
                 g.DFS(); resumen(g.getResultadoDFS());
                 g.BFS(); resumen(g.getResultadoBFS());
+                g.caminoMasCorto(); resumen(g.getResultadoDijkstra());
             } catch (ArchivoInvalidoException e) {
                 System.out.println("No se pudo cargar el laberinto: " + e.getMessage());
             }

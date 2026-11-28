@@ -7,6 +7,7 @@ import java.util.Deque;
 import java.util.Hashtable;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.PriorityQueue;
 import java.util.Queue;
 
 /**
@@ -180,8 +181,45 @@ public class Grafo {
         return orden;
     }
 
-    /** Dijkstra. Devuelve los vértices en el orden en que se fijan definitivamente. */
+    /**
+     * Dijkstra (independiente de BFS). Mantiene distancias desde la entrada y actualiza el
+     * predecesor solo cuando encuentra una distancia estrictamente menor. Visitar = fijar
+     * definitivamente el vértice de menor distancia.
+     *
+     * Desempate reproducible: la cola de prioridad ordena por (distancia, identificador),
+     * es decir, entre distancias iguales se procesa el vértice con menor identificador.
+     * No depende del orden de la Hashtable. Se usan entradas con eliminación perezosa:
+     * las entradas desactualizadas se descartan al sacarlas.
+     */
     public List<Vertice> caminoMasCorto() {
-        throw new UnsupportedOperationException("Pendiente (Issue 7)");
+        reiniciarEstado();
+        List<Vertice> orden = new ArrayList<>();
+        PriorityQueue<int[]> cola = new PriorityQueue<>((x, y) -> {
+            int c = Integer.compare(x[0], y[0]);          // distancia
+            return c != 0 ? c : Integer.compare(x[1], y[1]); // identificador
+        });
+        entrada.setDistancia(0);
+        cola.add(new int[] {0, entrada.getId()});
+        while (!cola.isEmpty()) {
+            int[] par = cola.poll();
+            Vertice actual = vertices.obtener(par[1]);
+            if (actual.isVisitado() || par[0] > actual.getDistancia()) continue;  // entrada obsoleta
+            actual.setVisitado(true);
+            orden.add(actual);
+            if (actual == salida) break;
+            for (Arcos arco : adyacencia.get(actual.getId())) {
+                Vertice vecino = arco.otroExtremo(actual);
+                if (vecino.isVisitado()) continue;
+                int nueva = actual.getDistancia() + arco.getCosto();
+                if (nueva < vecino.getDistancia()) {
+                    vecino.setDistancia(nueva);
+                    vecino.setPredecesor(actual);
+                    cola.add(new int[] {nueva, vecino.getId()});
+                }
+            }
+        }
+        resultadoDijkstra = crearResultado("Dijkstra", orden);
+        ultimoResultado = resultadoDijkstra;
+        return orden;
     }
 }
