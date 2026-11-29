@@ -1,6 +1,6 @@
 # Resolución de laberintos mediante grafos en Java
 
-Proyecto en equipo de dos personas. Se carga un laberinto desde un archivo de
+Se carga un laberinto desde un archivo de
 texto, se representa como grafo y se resuelve con **DFS**, **BFS** y **Dijkstra**.
 
 ## Decisiones de diseño (Issue 1)
