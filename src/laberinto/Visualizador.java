@@ -1,22 +1,19 @@
+//Hecho por ANGEL VALDEZ y JIM PERAZA
 package laberinto;
 
 import java.util.List;
 import java.util.Scanner;
 
-/** Presentación en consola de la exploración y de las soluciones. */
 public class Visualizador {
     public static final char ENTRADA = 'E';
     public static final char SALIDA = 'S';
     public static final char VISITADO = '.';
     public static final char ACTUAL = '@';
     public static final char CAMINO = '*';
-
     private static final String LEYENDA =
             "Leyenda:  + - | pared   E entrada   S salida   . visitado   @ vértice actual   * camino final   (espacio) libre";
-
     private final Grafo grafo;
     private final Scanner teclado;
-    /** Solo se limpia la pantalla en una terminal real (los IDE no interpretan los códigos ANSI). */
     private final boolean limpiarPantalla;
 
     public Visualizador(Grafo grafo, Scanner teclado) {
@@ -25,12 +22,6 @@ public class Visualizador {
         this.limpiarPantalla = System.console() != null;
     }
 
-    /**
-     * Muestra paso a paso la lista de visita devuelta por un algoritmo (DFS, BFS o Dijkstra).
-     * Consulta el laberinto y el último resultado del grafo. Solo se dibuja el vértice actual
-     * de cada paso: no se inventan desplazamientos entre vértices consecutivos de la lista,
-     * que pueden no ser vecinos. Al terminar distingue el camino final de lo explorado.
-     */
     public void despliegaLaberinto(List<Vertice> ordenVisita) {
         Laberinto lab = grafo.getLaberinto();
         Resultado resultado = grafo.getUltimoResultado();
@@ -62,7 +53,6 @@ public class Visualizador {
             }
         }
 
-        // Resultado final: se distingue el camino de las demás posiciones exploradas.
         limpiar();
         System.out.println("=== " + resultado.getNombre() + " — resultado final ===");
         boolean[][] camino = marcarCamino(lab, resultado);
@@ -76,15 +66,10 @@ public class Visualizador {
         }
     }
 
-    /**
-     * Opción 5: muestra DFS, BFS y Dijkstra sobre el mismo laberinto, uno después de otro y
-     * sin animación. Ejecuta los algoritmos que falten y reutiliza los resultados actuales.
-     */
     public void mostrarTresSoluciones() {
         if (grafo.getResultadoDFS() == null) grafo.DFS();
         if (grafo.getResultadoBFS() == null) grafo.BFS();
         if (grafo.getResultadoDijkstra() == null) grafo.caminoMasCorto();
-
         Resultado[] resultados = {
             grafo.getResultadoDFS(), grafo.getResultadoBFS(), grafo.getResultadoDijkstra()
         };
@@ -116,7 +101,6 @@ public class Visualizador {
         System.out.println(LEYENDA);
     }
 
-    /** Matriz booleana con las posiciones visitadas durante la exploración. */
     private static boolean[][] marcarVisitados(Laberinto lab, Resultado resultado) {
         boolean[][] marcas = new boolean[lab.getFilas()][lab.getColumnas()];
         for (Vertice v : resultado.getOrdenVisita()) {
@@ -125,11 +109,6 @@ public class Visualizador {
         return marcas;
     }
 
-    /**
-     * Dibuja el laberinto. Prioridad por posición: vértice actual, entrada, salida,
-     * camino final, visitado, y por último el carácter original (las posiciones
-     * transitables, incluida '#', se muestran como espacio).
-     */
     static String dibujar(Laberinto lab, boolean[][] visitado, boolean[][] camino, Vertice actual) {
         StringBuilder sb = new StringBuilder();
         for (int f = 0; f < lab.getFilas(); f++) {
@@ -157,7 +136,6 @@ public class Visualizador {
         return sb.toString();
     }
 
-    /** Matriz booleana con las posiciones del camino final (vacía si no hay solución). */
     static boolean[][] marcarCamino(Laberinto lab, Resultado resultado) {
         boolean[][] marcas = new boolean[lab.getFilas()][lab.getColumnas()];
         if (resultado.haySolucion()) {
@@ -168,7 +146,6 @@ public class Visualizador {
         return marcas;
     }
 
-    /** Pide la pausa entre pasos: 0 (o ENTER vacío) significa avanzar con la tecla ENTER. */
     private int pedirPausa() {
         System.out.print("Pausa entre pasos en milisegundos (0 o ENTER = avanzar con la tecla ENTER): ");
         String texto = leerLinea();
@@ -184,7 +161,6 @@ public class Visualizador {
     private String leerLinea() {
         return teclado.hasNextLine() ? teclado.nextLine() : null;
     }
-
     private void limpiar() {
         if (limpiarPantalla) {
             System.out.print("\033[H\033[2J");

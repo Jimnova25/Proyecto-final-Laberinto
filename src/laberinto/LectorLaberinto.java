@@ -1,3 +1,4 @@
+//Hecho por ANGEL VALDEZ y JIM PERAZA
 package laberinto;
 
 import java.io.IOException;
@@ -9,18 +10,9 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Lectura y validación de archivos de laberinto. */
 public final class LectorLaberinto {
-
     private static final String CARACTERES_VALIDOS = "+-| #ES";
-
     private LectorLaberinto() { }
-
-    /**
-     * Carga un laberinto desde la ruta indicada, validando el archivo y su contenido.
-     *
-     * @throws ArchivoInvalidoException con el motivo del rechazo
-     */
     public static Laberinto cargar(String rutaTexto) throws ArchivoInvalidoException {
         if (rutaTexto == null || rutaTexto.trim().isEmpty()) {
             throw new ArchivoInvalidoException("No se indicó ninguna ruta de archivo.");
@@ -49,11 +41,6 @@ public final class LectorLaberinto {
         return desdeRenglones(renglones);
     }
 
-    /**
-     * Valida los renglones y construye el laberinto.
-     * Reglas: no vacío, renglones de igual longitud mayor que cero, solo caracteres
-     * válidos (+ - | espacio # E S), y entrada/salida por marcas explícitas o por perímetro.
-     */
     public static Laberinto desdeRenglones(List<String> renglones) throws ArchivoInvalidoException {
         if (renglones == null || renglones.isEmpty()) {
             throw new ArchivoInvalidoException("El archivo está vacío.");
@@ -63,7 +50,6 @@ public final class LectorLaberinto {
         if (columnas == 0) {
             throw new ArchivoInvalidoException("El renglón 1 está vacío: los renglones deben tener longitud mayor que cero.");
         }
-
         char[][] celdas = new char[filas][columnas];
         int contarE = 0;
         int contarS = 0;
@@ -89,16 +75,12 @@ public final class LectorLaberinto {
         }
 
         if (contarE > 0 || contarS > 0) {
-            // Marcas explícitas: exactamente una E y una S.
             if (contarE != 1 || contarS != 1) {
                 throw new ArchivoInvalidoException("Con marcas explícitas debe haber exactamente una 'E' y una 'S', "
                         + "pero hay " + contarE + " 'E' y " + contarS + " 'S'.");
             }
             return new Laberinto(celdas, filaE, colE, filaS, colS);
         }
-
-        // Sin marcas: dos primeras posiciones transitables del perímetro
-        // (arriba-abajo, izquierda-derecha; cada esquina se cuenta una sola vez).
         int[][] abiertas = new int[2][];
         int encontradas = 0;
         for (int f = 0; f < filas && encontradas < 2; f++) {
@@ -124,20 +106,9 @@ public final class LectorLaberinto {
         return "'" + ch + "'";
     }
 
-    /**
-     * Lee el archivo y devuelve sus renglones sin alterarlos:
-     * <ul>
-     *   <li>no se aplica trim(): se conservan los espacios iniciales y finales;</li>
-     *   <li>las tabulaciones no se convierten en espacios;</li>
-     *   <li>los saltos de línea (\n o \r\n) solo separan renglones y no cuentan como columnas.</li>
-     * </ul>
-     * Se lee byte a byte y se separa manualmente, ya que BufferedReader.readLine()
-     * funcionaría, pero así queda explícito que no se modifica ningún carácter.
-     * Si el archivo termina con salto de línea, no se genera un renglón vacío extra.
-     */
     public static List<String> leerRenglones(Path ruta) throws IOException {
         String texto = new String(Files.readAllBytes(ruta), StandardCharsets.UTF_8);
-        if (texto.startsWith("\uFEFF")) {      // marca de orden de bytes (BOM) de algunos editores
+        if (texto.startsWith("\uFEFF")) {
             texto = texto.substring(1);
         }
         List<String> renglones = new ArrayList<>();
@@ -146,13 +117,13 @@ public final class LectorLaberinto {
             if (texto.charAt(i) == '\n') {
                 int fin = i;
                 if (fin > inicio && texto.charAt(fin - 1) == '\r') {
-                    fin--;                     // \r\n de Windows
+                    fin--;
                 }
                 renglones.add(texto.substring(inicio, fin));
                 inicio = i + 1;
             }
         }
-        if (inicio < texto.length()) {         // último renglón sin salto de línea
+        if (inicio < texto.length()) {
             renglones.add(texto.substring(inicio));
         }
         return renglones;

@@ -1,19 +1,18 @@
+//Hecho por ANGEL VALDEZ y JIM PERAZA
 package laberinto;
 
 import java.util.Scanner;
 
-/** Menú principal de consola y manejo del estado (laberinto cargado y resultados). */
 public class Main {
-
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        Grafo grafo = null;                 // null mientras no haya un laberinto cargado
+        Grafo grafo = null;
         Visualizador visualizador = null;
 
         while (true) {
             mostrarMenu();
             String linea = leerLinea(teclado);
-            if (linea == null) {            // fin de la entrada (Ctrl+D / Ctrl+Z)
+            if (linea == null) {
                 System.out.println("\nFin de la entrada. Saliendo.");
                 return;
             }
@@ -45,8 +44,6 @@ public class Main {
                 ruta = quitarComillas(ruta.trim());
                 try {
                     Laberinto laberinto = LectorLaberinto.cargar(ruta);
-                    // Solo si la carga fue exitosa se reemplaza el estado anterior:
-                    // un Grafo nuevo descarta los resultados previos.
                     grafo = new Grafo(laberinto);
                     visualizador = new Visualizador(grafo, teclado);
                     System.out.println("Laberinto cargado correctamente.");
@@ -69,7 +66,6 @@ public class Main {
                 continue;
             }
 
-            // Opciones 2 a 5: requieren un laberinto cargado.
             if (grafo == null) {
                 System.out.println("Primero debe cargar un laberinto (opción 1).");
                 continue;
@@ -108,8 +104,6 @@ public class Main {
     private static String leerLinea(Scanner teclado) {
         return teclado.hasNextLine() ? teclado.nextLine() : null;
     }
-
-    /** Quita comillas dobles que algunos sistemas añaden al arrastrar o copiar una ruta. */
     private static String quitarComillas(String ruta) {
         if (ruta.length() >= 2 && ruta.startsWith("\"") && ruta.endsWith("\"")) {
             return ruta.substring(1, ruta.length() - 1);

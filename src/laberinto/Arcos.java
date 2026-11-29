@@ -1,6 +1,6 @@
+//Hecho por ANGEL VALDEZ y JIM PERAZA
 package laberinto;
 
-/** Conexión (arista) entre dos vértices con un costo. En este proyecto el costo es siempre 1. */
 public class Arcos {
     private final Vertice origen;
     private final Vertice destino;
@@ -21,8 +21,6 @@ public class Arcos {
     public Vertice getOrigen() { return origen; }
     public Vertice getDestino() { return destino; }
     public int getCosto() { return costo; }
-
-    /** Dado un extremo, devuelve el otro (el grafo es no dirigido). */
     public Vertice otroExtremo(Vertice vertice) {
         if (vertice == origen) return destino;
         if (vertice == destino) return origen;
