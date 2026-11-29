@@ -1,0 +1,537 @@
+C:\Users\eldan\.jdks\openjdk-25.0.1\bin\java.exe "-javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2025.2.4\lib\idea_rt.jar=62116" -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath C:\Users\eldan\OneDrive\Documentos\Fundamentos3\ProyectoFinalCirret\out\production\ProyectoFinalCirret laberinto.Main
+
+===== LABERINTOS CON GRAFOS =====
+1. Cargar laberinto
+2. Resolver laberinto con DFS
+3. Resolver laberinto con BFS
+4. Resolver laberinto con Dijkstra (camino más corto)
+5. Mostrar las tres soluciones
+6. Salir
+Elija una opción: 1
+Ruta del archivo del laberinto: C:\Users\eldan\OneDrive\Documentos\Fundamentos3\ProyectoFinalCirret\ejemplos\laberinto1.txt
+Laberinto cargado correctamente.
+  Dimensiones: 21 renglones x 31 columnas
+  Vértices: 345   Arcos: 432
+  Entrada: (1, 0)   Salida: (19, 30)
+
+===== LABERINTOS CON GRAFOS =====
+1. Cargar laberinto
+2. Resolver laberinto con DFS
+3. Resolver laberinto con BFS
+4. Resolver laberinto con Dijkstra (camino más corto)
+5. Mostrar las tres soluciones
+6. Salir
+Elija una opción: 5
+
+=== DFS ===
++--+--+--+--+--+--+--+--+--+--+
+E*****|        |     |        |
++--+ *+  +--+--+  +  +  +--+  +
+| ****|  |        |     |     |
++ *+--+  +--+  +--+--+--+--+  +
+| *   |  |     |              |
++ *+  +  +  +--+  +--+--+--+--+
+| *|     |  |     |           |
++ *+--+--+  +--+--+  +--+--+  +
+| *******|     |**|        |  |
++--+--+ *+--+  +**+--+--+--+  +
+| *******|**   |**|**         |
++ *+--+--+**+--+**+**+--+--+--+
+| *************|**|**|********|
++--+--+--+  + *+**+**+* +--+ *+
+|  |        | *|**|**** | ****|
++  +  +--+--+ *+**+* +--+ *+--+
+|     |     | ****** | ****|**|
++  +--+--+  +--+  +--+ *+--+**+
+|           |     |    *******S
++--+--+--+--+--+--+--+--+--+--+
+Vértices visitados: 273
+Longitud del camino: 118 movimientos
+
+=== BFS ===
++--+--+--+--+--+--+--+--+--+--+
+E**** |        |     |        |
++--+* +  +--+--+  +  +  +--+  +
+| *** |  |        |     |     |
++ *+--+  +--+  +--+--+--+--+  +
+| *   |  |     |              |
++ *+  +  +  +--+  +--+--+--+--+
+| *|     |  |     |           |
++ *+--+--+  +--+--+  +--+--+  +
+| ****** |     |  |        |  |
++--+--+* +--+  +  +--+--+--+  +
+| ****** |     |  |           |
++ *+--+--+  +--+  +  +--+--+--+
+| *************|  |  |******* |
++--+--+--+  + *+  +  +* +--+* +
+|  |        | *|  |**** | *** |
++  +  +--+--+ *+  +* +--+ *+--+
+|     |     | ****** | ****|  |
++  +--+--+  +--+  +--+ *+--+  +
+|           |     |    *******S
++--+--+--+--+--+--+--+--+--+--+
+Vértices visitados: 323
+Longitud del camino: 80 movimientos
+
+=== Dijkstra ===
++--+--+--+--+--+--+--+--+--+--+
+E**** |        |     |        |
++--+* +  +--+--+  +  +  +--+  +
+| *** |  |        |     |     |
++ *+--+  +--+  +--+--+--+--+  +
+| *   |  |     |              |
++ *+  +  +  +--+  +--+--+--+--+
+| *|     |  |     |           |
++ *+--+--+  +--+--+  +--+--+  +
+| ****** |     |  |        |  |
++--+--+* +--+  +  +--+--+--+  +
+| ****** |     |  |           |
++ *+--+--+  +--+  +  +--+--+--+
+| *************|  |  |******* |
++--+--+--+  + *+  +  +* +--+* +
+|  |        | *|  |**** |**** |
++  +  +--+--+ *+  +* +--+* +--+
+|     |     | ****** | *** |  |
++  +--+--+  +--+  +--+ *+--+  +
+|           |     |    *******S
++--+--+--+--+--+--+--+--+--+--+
+Vértices visitados: 323
+Longitud del camino: 80 movimientos
+
+Resumen comparativo
+Algoritmo  Visitados  Movimientos
+DFS        273        118       
+BFS        323        80        
+Dijkstra   323        80        
+Leyenda:  + - | pared   E entrada   S salida   . visitado   @ vértice actual   * camino final   (espacio) libre
+
+===== LABERINTOS CON GRAFOS =====
+1. Cargar laberinto
+2. Resolver laberinto con DFS
+3. Resolver laberinto con BFS
+4. Resolver laberinto con Dijkstra (camino más corto)
+5. Mostrar las tres soluciones
+6. Salir
+Elija una opción: 1
+Ruta del archivo del laberinto: C:\Users\eldan\OneDrive\Documentos\Fundamentos3\ProyectoFinalCirret\ejemplos\invalido_sin_entrada_salida.txt
+No se pudo cargar el laberinto: No hay marcas 'E' y 'S' y el perímetro tiene solo 0 posición(es) transitable(s); se necesitan al menos dos (la primera es la entrada y la segunda la salida).
+Se conserva el laberinto cargado anteriormente.
+
+===== LABERINTOS CON GRAFOS =====
+1. Cargar laberinto
+2. Resolver laberinto con DFS
+3. Resolver laberinto con BFS
+4. Resolver laberinto con Dijkstra (camino más corto)
+5. Mostrar las tres soluciones
+6. Salir
+Elija una opción: 1
+Ruta del archivo del laberinto: C:\Users\eldan\OneDrive\Documentos\Fundamentos3\ProyectoFinalCirret\ejemplos\sin_solucion.txt
+Laberinto cargado correctamente.
+  Dimensiones: 3 renglones x 5 columnas
+  Vértices: 2   Arcos: 0
+  Entrada: (1, 1)   Salida: (1, 3)
+
+===== LABERINTOS CON GRAFOS =====
+1. Cargar laberinto
+2. Resolver laberinto con DFS
+3. Resolver laberinto con BFS
+4. Resolver laberinto con Dijkstra (camino más corto)
+5. Mostrar las tres soluciones
+6. Salir
+Elija una opción: 5
+
+=== DFS ===
+No existe camino entre la entrada y la salida. Zona explorada:
++---+
+|E|S|
++---+
+Vértices visitados: 1
+Longitud del camino: no hay solución
+
+=== BFS ===
+No existe camino entre la entrada y la salida. Zona explorada:
++---+
+|E|S|
++---+
+Vértices visitados: 1
+Longitud del camino: no hay solución
+
+=== Dijkstra ===
+No existe camino entre la entrada y la salida. Zona explorada:
++---+
+|E|S|
++---+
+Vértices visitados: 1
+Longitud del camino: no hay solución
+
+Resumen comparativo
+Algoritmo  Visitados  Movimientos
+DFS        1          sin solución
+BFS        1          sin solución
+Dijkstra   1          sin solución
+Leyenda:  + - | pared   E entrada   S salida   . visitado   @ vértice actual   * camino final   (espacio) libre
+
+===== LABERINTOS CON GRAFOS =====
+1. Cargar laberinto
+2. Resolver laberinto con DFS
+3. Resolver laberinto con BFS
+4. Resolver laberinto con Dijkstra (camino más corto)
+5. Mostrar las tres soluciones
+6. Salir
+Elija una opción: 1
+Ruta del archivo del laberinto: C:\Users\eldan\OneDrive\Documentos\Fundamentos3\ProyectoFinalCirret\ejemplos\invalido_tabulacion.txt
+No se pudo cargar el laberinto: Carácter no válido (tabulación) en el renglón 2, columna 3. Solo se permiten: + - | espacio # E S.
+Se conserva el laberinto cargado anteriormente.
+
+===== LABERINTOS CON GRAFOS =====
+1. Cargar laberinto
+2. Resolver laberinto con DFS
+3. Resolver laberinto con BFS
+4. Resolver laberinto con Dijkstra (camino más corto)
+5. Mostrar las tres soluciones
+6. Salir
+Elija una opción: 1
+Ruta del archivo del laberinto: C:\Users\eldan\OneDrive\Documentos\Fundamentos3\ProyectoFinalCirret\ejemplos\invalido_longitudes_distintas.txt
+No se pudo cargar el laberinto: Los renglones no tienen la misma longitud: el renglón 3 tiene 4 caracteres y el renglón 1 tiene 7.
+Se conserva el laberinto cargado anteriormente.
+
+===== LABERINTOS CON GRAFOS =====
+1. Cargar laberinto
+2. Resolver laberinto con DFS
+3. Resolver laberinto con BFS
+4. Resolver laberinto con Dijkstra (camino más corto)
+5. Mostrar las tres soluciones
+6. Salir
+Elija una opción: 1
+Ruta del archivo del laberinto: C:\Users\eldan\OneDrive\Documentos\Fundamentos3\ProyectoFinalCirret\ejemplos\marcas_ES_rectangular.txt
+Laberinto cargado correctamente.
+  Dimensiones: 5 renglones x 16 columnas
+  Vértices: 34   Arcos: 42
+  Entrada: (1, 1)   Salida: (3, 1)
+
+===== LABERINTOS CON GRAFOS =====
+1. Cargar laberinto
+2. Resolver laberinto con DFS
+3. Resolver laberinto con BFS
+4. Resolver laberinto con Dijkstra (camino más corto)
+5. Mostrar las tres soluciones
+6. Salir
+Elija una opción: 5
+
+=== DFS ===
++--+--+--+--+--+
+|E*      |     |
++ *+--+  +  +  +
+|S*   |        |
++--+--+--+--+--+
+Vértices visitados: 33
+Longitud del camino: 4 movimientos
+
+=== BFS ===
++--+--+--+--+--+
+|E       |     |
++* +--+  +  +  +
+|S    |        |
++--+--+--+--+--+
+Vértices visitados: 6
+Longitud del camino: 2 movimientos
+
+=== Dijkstra ===
++--+--+--+--+--+
+|E       |     |
++* +--+  +  +  +
+|S    |        |
++--+--+--+--+--+
+Vértices visitados: 6
+Longitud del camino: 2 movimientos
+
+Resumen comparativo
+Algoritmo  Visitados  Movimientos
+DFS        33         4         
+BFS        6          2         
+Dijkstra   6          2         
+Leyenda:  + - | pared   E entrada   S salida   . visitado   @ vértice actual   * camino final   (espacio) libre
+
+===== LABERINTOS CON GRAFOS =====
+1. Cargar laberinto
+2. Resolver laberinto con DFS
+3. Resolver laberinto con BFS
+4. Resolver laberinto con Dijkstra (camino más corto)
+5. Mostrar las tres soluciones
+6. Salir
+Elija una opción: 1
+Ruta del archivo del laberinto: C:\Users\eldan\OneDrive\Documentos\Fundamentos3\ProyectoFinalCirret\ejemplos\laberinto1.txt
+Laberinto cargado correctamente.
+  Dimensiones: 21 renglones x 31 columnas
+  Vértices: 345   Arcos: 432
+  Entrada: (1, 0)   Salida: (19, 30)
+
+===== LABERINTOS CON GRAFOS =====
+1. Cargar laberinto
+2. Resolver laberinto con DFS
+3. Resolver laberinto con BFS
+4. Resolver laberinto con Dijkstra (camino más corto)
+5. Mostrar las tres soluciones
+6. Salir
+Elija una opción: 2
+Pausa entre pasos en milisegundos (0 o ENTER = avanzar con la tecla ENTER): 0
+
+=== DFS — paso 1 de 273 ===
++--+--+--+--+--+--+--+--+--+--+
+@     |        |     |        |
++--+  +  +--+--+  +  +  +--+  +
+|     |  |        |     |     |
++  +--+  +--+  +--+--+--+--+  +
+|     |  |     |              |
++  +  +  +  +--+  +--+--+--+--+
+|  |     |  |     |           |
++  +--+--+  +--+--+  +--+--+  +
+|        |     |  |        |  |
++--+--+  +--+  +  +--+--+--+  +
+|        |     |  |           |
++  +--+--+  +--+  +  +--+--+--+
+|              |  |  |        |
++--+--+--+  +  +  +  +  +--+  +
+|  |        |  |  |     |     |
++  +  +--+--+  +  +  +--+  +--+
+|     |     |        |     |  |
++  +--+--+  +--+  +--+  +--+  +
+|           |     |           S
++--+--+--+--+--+--+--+--+--+--+
+Leyenda:  + - | pared   E entrada   S salida   . visitado   @ vértice actual   * camino final   (espacio) libre
+ENTER = siguiente paso, f + ENTER = ir al resultado final: 
+
+=== DFS — paso 2 de 273 ===
++--+--+--+--+--+--+--+--+--+--+
+E@    |        |     |        |
++--+  +  +--+--+  +  +  +--+  +
+|     |  |        |     |     |
++  +--+  +--+  +--+--+--+--+  +
+|     |  |     |              |
++  +  +  +  +--+  +--+--+--+--+
+|  |     |  |     |           |
++  +--+--+  +--+--+  +--+--+  +
+|        |     |  |        |  |
++--+--+  +--+  +  +--+--+--+  +
+|        |     |  |           |
++  +--+--+  +--+  +  +--+--+--+
+|              |  |  |        |
++--+--+--+  +  +  +  +  +--+  +
+|  |        |  |  |     |     |
++  +  +--+--+  +  +  +--+  +--+
+|     |     |        |     |  |
++  +--+--+  +--+  +--+  +--+  +
+|           |     |           S
++--+--+--+--+--+--+--+--+--+--+
+Leyenda:  + - | pared   E entrada   S salida   . visitado   @ vértice actual   * camino final   (espacio) libre
+ENTER = siguiente paso, f + ENTER = ir al resultado final: 
+
+=== DFS — paso 3 de 273 ===
++--+--+--+--+--+--+--+--+--+--+
+E.@   |        |     |        |
++--+  +  +--+--+  +  +  +--+  +
+|     |  |        |     |     |
++  +--+  +--+  +--+--+--+--+  +
+|     |  |     |              |
++  +  +  +  +--+  +--+--+--+--+
+|  |     |  |     |           |
++  +--+--+  +--+--+  +--+--+  +
+|        |     |  |        |  |
++--+--+  +--+  +  +--+--+--+  +
+|        |     |  |           |
++  +--+--+  +--+  +  +--+--+--+
+|              |  |  |        |
++--+--+--+  +  +  +  +  +--+  +
+|  |        |  |  |     |     |
++  +  +--+--+  +  +  +--+  +--+
+|     |     |        |     |  |
++  +--+--+  +--+  +--+  +--+  +
+|           |     |           S
++--+--+--+--+--+--+--+--+--+--+
+Leyenda:  + - | pared   E entrada   S salida   . visitado   @ vértice actual   * camino final   (espacio) libre
+ENTER = siguiente paso, f + ENTER = ir al resultado final: 
+
+=== DFS — paso 4 de 273 ===
++--+--+--+--+--+--+--+--+--+--+
+E..@  |        |     |        |
++--+  +  +--+--+  +  +  +--+  +
+|     |  |        |     |     |
++  +--+  +--+  +--+--+--+--+  +
+|     |  |     |              |
++  +  +  +  +--+  +--+--+--+--+
+|  |     |  |     |           |
++  +--+--+  +--+--+  +--+--+  +
+|        |     |  |        |  |
++--+--+  +--+  +  +--+--+--+  +
+|        |     |  |           |
++  +--+--+  +--+  +  +--+--+--+
+|              |  |  |        |
++--+--+--+  +  +  +  +  +--+  +
+|  |        |  |  |     |     |
++  +  +--+--+  +  +  +--+  +--+
+|     |     |        |     |  |
++  +--+--+  +--+  +--+  +--+  +
+|           |     |           S
++--+--+--+--+--+--+--+--+--+--+
+Leyenda:  + - | pared   E entrada   S salida   . visitado   @ vértice actual   * camino final   (espacio) libre
+ENTER = siguiente paso, f + ENTER = ir al resultado final: f
+
+=== DFS — resultado final ===
++--+--+--+--+--+--+--+--+--+--+
+E*****|........|.....|........|
++--+.*+..+--+--+..+..+..+--+..+
+| ****|..|........|.....|.....|
++ *+--+..+--+..+--+--+--+--+..+
+| *...|..|.....|..............|
++ *+..+..+..+--+..+--+--+--+--+
+| *|.....|..|.....|...........|
++ *+--+--+..+--+--+..+--+--+..+
+| *******|.....|**|........|..|
++--+--+.*+--+..+**+--+--+--+..+
+| *******|**...|**|**.........|
++ *+--+--+**+--+**+**+--+--+--+
+| *************|**|**|********|
++--+--+--+  + *+**+**+* +--+.*+
+|  |        | *|**|**** |.****|
++  +  +--+--+ *+**+* +--+.*+--+
+|     |     | ****** | ****|**|
++  +--+--+  +--+  +--+ *+--+**+
+|           |     |    *******S
++--+--+--+--+--+--+--+--+--+--+
+Leyenda:  + - | pared   E entrada   S salida   . visitado   @ vértice actual   * camino final   (espacio) libre
+Vértices visitados: 273
+Camino encontrado con 118 movimientos.
+
+===== LABERINTOS CON GRAFOS =====
+1. Cargar laberinto
+2. Resolver laberinto con DFS
+3. Resolver laberinto con BFS
+4. Resolver laberinto con Dijkstra (camino más corto)
+5. Mostrar las tres soluciones
+6. Salir
+Elija una opción: 3
+Pausa entre pasos en milisegundos (0 o ENTER = avanzar con la tecla ENTER): 
+
+=== BFS — paso 1 de 323 ===
++--+--+--+--+--+--+--+--+--+--+
+@     |        |     |        |
++--+  +  +--+--+  +  +  +--+  +
+|     |  |        |     |     |
++  +--+  +--+  +--+--+--+--+  +
+|     |  |     |              |
++  +  +  +  +--+  +--+--+--+--+
+|  |     |  |     |           |
++  +--+--+  +--+--+  +--+--+  +
+|        |     |  |        |  |
++--+--+  +--+  +  +--+--+--+  +
+|        |     |  |           |
++  +--+--+  +--+  +  +--+--+--+
+|              |  |  |        |
++--+--+--+  +  +  +  +  +--+  +
+|  |        |  |  |     |     |
++  +  +--+--+  +  +  +--+  +--+
+|     |     |        |     |  |
++  +--+--+  +--+  +--+  +--+  +
+|           |     |           S
++--+--+--+--+--+--+--+--+--+--+
+Leyenda:  + - | pared   E entrada   S salida   . visitado   @ vértice actual   * camino final   (espacio) libre
+ENTER = siguiente paso, f + ENTER = ir al resultado final: f
+
+=== BFS — resultado final ===
++--+--+--+--+--+--+--+--+--+--+
+E****.|........|.....|........|
++--+*.+..+--+--+..+..+..+--+..+
+|.***.|..|........|.....|.....|
++.*+--+..+--+..+--+--+--+--+..+
+|.*...|..|.....|          ....|
++.*+..+..+..+--+  +--+--+--+--+
+|.*|.....|..|     |...........|
++.*+--+--+..+--+--+..+--+--+..+
+|.******.|.....|..|....    |..|
++--+--+*.+--+..+..+--+--+--+..+
+|.******.|.....|..|...........|
++.*+--+--+..+--+..+..+--+--+--+
+|.*************|..|..|*******.|
++--+--+--+..+.*+..+..+*.+--+*.+
+|..|........|.*|..|****.|.***.|
++..+..+--+--+.*+..+*.+--+.*+--+
+|.....|.....|.******.|.****|. |
++..+--+--+..+--+..+--+.*+--+..+
+|...........|.....|....*******S
++--+--+--+--+--+--+--+--+--+--+
+Leyenda:  + - | pared   E entrada   S salida   . visitado   @ vértice actual   * camino final   (espacio) libre
+Vértices visitados: 323
+Camino encontrado con 80 movimientos.
+
+===== LABERINTOS CON GRAFOS =====
+1. Cargar laberinto
+2. Resolver laberinto con DFS
+3. Resolver laberinto con BFS
+4. Resolver laberinto con Dijkstra (camino más corto)
+5. Mostrar las tres soluciones
+6. Salir
+Elija una opción: 4
+Pausa entre pasos en milisegundos (0 o ENTER = avanzar con la tecla ENTER): 
+
+=== Dijkstra — paso 1 de 323 ===
++--+--+--+--+--+--+--+--+--+--+
+@     |        |     |        |
++--+  +  +--+--+  +  +  +--+  +
+|     |  |        |     |     |
++  +--+  +--+  +--+--+--+--+  +
+|     |  |     |              |
++  +  +  +  +--+  +--+--+--+--+
+|  |     |  |     |           |
++  +--+--+  +--+--+  +--+--+  +
+|        |     |  |        |  |
++--+--+  +--+  +  +--+--+--+  +
+|        |     |  |           |
++  +--+--+  +--+  +  +--+--+--+
+|              |  |  |        |
++--+--+--+  +  +  +  +  +--+  +
+|  |        |  |  |     |     |
++  +  +--+--+  +  +  +--+  +--+
+|     |     |        |     |  |
++  +--+--+  +--+  +--+  +--+  +
+|           |     |           S
++--+--+--+--+--+--+--+--+--+--+
+Leyenda:  + - | pared   E entrada   S salida   . visitado   @ vértice actual   * camino final   (espacio) libre
+ENTER = siguiente paso, f + ENTER = ir al resultado final: f
+
+=== Dijkstra — resultado final ===
++--+--+--+--+--+--+--+--+--+--+
+E****.|........|.....|........|
++--+*.+..+--+--+..+..+..+--+..+
+|.***.|..|........|.....|.....|
++.*+--+..+--+..+--+--+--+--+..+
+|.*...|..|.....|          ....|
++.*+..+..+..+--+  +--+--+--+--+
+|.*|.....|..|     |...........|
++.*+--+--+..+--+--+..+--+--+..+
+|.******.|.....|..|....    |..|
++--+--+*.+--+..+..+--+--+--+..+
+|.******.|.....|..|...........|
++.*+--+--+..+--+..+..+--+--+--+
+|.*************|..|..|*******.|
++--+--+--+..+.*+..+..+*.+--+*.+
+|..|........|.*|..|****.|****.|
++..+..+--+--+.*+..+*.+--+*.+--+
+|.....|.....|.******.|.***.|. |
++..+--+--+..+--+..+--+.*+--+..+
+|...........|.....|....*******S
++--+--+--+--+--+--+--+--+--+--+
+Leyenda:  + - | pared   E entrada   S salida   . visitado   @ vértice actual   * camino final   (espacio) libre
+Vértices visitados: 323
+Camino encontrado con 80 movimientos.
+
+===== LABERINTOS CON GRAFOS =====
+1. Cargar laberinto
+2. Resolver laberinto con DFS
+3. Resolver laberinto con BFS
+4. Resolver laberinto con Dijkstra (camino más corto)
+5. Mostrar las tres soluciones
+6. Salir
+Elija una opción: 6
+Hasta luego.
+
+Process finished with exit code 0
