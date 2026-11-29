@@ -1,4 +1,4 @@
-//Hecho por ANGEL VALDEZ y JIM PERAZA
+//Hecho por Angel Daniel Valdez Robles y Jim Dylan Peraza Gamez
 package laberinto;
 
 import java.util.Scanner;
