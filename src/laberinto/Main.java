@@ -3,7 +3,7 @@ package laberinto;
 import java.util.Scanner;
 
 /**
- * Main PROVISIONAL de la fase 8: permite probar lo implementado hasta este issue.
+ * Main PROVISIONAL de la fase 9: permite probar lo implementado hasta este issue.
  * El menú completo llega en el Issue 10.
  */
 public class Main {
@@ -23,7 +23,7 @@ public class Main {
                 Grafo g = new Grafo(lab);
                 Visualizador v = new Visualizador(g, t);
                 while (true) {
-                    System.out.print("Algoritmo (2=DFS 3=BFS 4=Dijkstra 0=otro laberinto): ");
+                    System.out.print("Algoritmo (2=DFS 3=BFS 4=Dijkstra 5=las tres 0=otro laberinto): ");
                     if (!t.hasNextLine()) return;
                     String op = t.nextLine().trim();
                     if (op.equals("0")) break;
@@ -31,6 +31,7 @@ public class Main {
                     case "2": v.despliegaLaberinto(g.DFS()); break;
                     case "3": v.despliegaLaberinto(g.BFS()); break;
                     case "4": v.despliegaLaberinto(g.caminoMasCorto()); break;
+                    case "5": v.mostrarTresSoluciones(); break;
                     default: System.out.println("Opción no válida.");
                     }
                 }

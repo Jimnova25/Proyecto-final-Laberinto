@@ -76,9 +76,53 @@ public class Visualizador {
         }
     }
 
-    /** Opción 5: muestra DFS, BFS y Dijkstra sin animación. */
+    /**
+     * Opción 5: muestra DFS, BFS y Dijkstra sobre el mismo laberinto, uno después de otro y
+     * sin animación. Ejecuta los algoritmos que falten y reutiliza los resultados actuales.
+     */
     public void mostrarTresSoluciones() {
-        throw new UnsupportedOperationException("Pendiente (Issue 9)");
+        if (grafo.getResultadoDFS() == null) grafo.DFS();
+        if (grafo.getResultadoBFS() == null) grafo.BFS();
+        if (grafo.getResultadoDijkstra() == null) grafo.caminoMasCorto();
+
+        Resultado[] resultados = {
+            grafo.getResultadoDFS(), grafo.getResultadoBFS(), grafo.getResultadoDijkstra()
+        };
+        Laberinto lab = grafo.getLaberinto();
+        for (Resultado r : resultados) {
+            System.out.println();
+            System.out.println("=== " + r.getNombre() + " ===");
+            if (r.haySolucion()) {
+                System.out.print(dibujar(lab, null, marcarCamino(lab, r), null));
+            } else {
+                System.out.println("No existe camino entre la entrada y la salida. Zona explorada:");
+                System.out.print(dibujar(lab, marcarVisitados(lab, r), null, null));
+            }
+            System.out.println("Vértices visitados: " + r.numeroVisitados());
+            if (r.haySolucion()) {
+                System.out.println("Longitud del camino: " + r.longitudMovimientos() + " movimientos");
+            } else {
+                System.out.println("Longitud del camino: no hay solución");
+            }
+        }
+
+        System.out.println();
+        System.out.println("Resumen comparativo");
+        System.out.printf("%-10s %-10s %-10s%n", "Algoritmo", "Visitados", "Movimientos");
+        for (Resultado r : resultados) {
+            System.out.printf("%-10s %-10d %-10s%n", r.getNombre(), r.numeroVisitados(),
+                    r.haySolucion() ? String.valueOf(r.longitudMovimientos()) : "sin solución");
+        }
+        System.out.println(LEYENDA);
+    }
+
+    /** Matriz booleana con las posiciones visitadas durante la exploración. */
+    private static boolean[][] marcarVisitados(Laberinto lab, Resultado resultado) {
+        boolean[][] marcas = new boolean[lab.getFilas()][lab.getColumnas()];
+        for (Vertice v : resultado.getOrdenVisita()) {
+            marcas[v.getFila()][v.getColumna()] = true;
+        }
+        return marcas;
     }
 
     /**
